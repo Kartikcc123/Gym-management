@@ -7,7 +7,8 @@ const authService = {
   register: async (userData) => {
     const response = await api.post('/auth/register', userData);
     if (response.data.token) {
-      localStorage.setItem('user', JSON.stringify(response.data));
+      localStorage.setItem('gym_token', response.data.token);
+      localStorage.setItem('user', JSON.stringify(response.data.user || response.data));
     }
     return response.data;
   },
@@ -18,7 +19,8 @@ const authService = {
   login: async (email, password) => {
     const response = await api.post('/auth/login', { email, password });
     if (response.data.token) {
-      localStorage.setItem('user', JSON.stringify(response.data));
+      localStorage.setItem('gym_token', response.data.token);
+      localStorage.setItem('user', JSON.stringify(response.data.user || response.data));
     }
     return response.data;
   },
@@ -46,6 +48,8 @@ const authService = {
    */
   logout: () => {
     localStorage.removeItem('user');
+    localStorage.removeItem('gym_token');
+    localStorage.removeItem('gym_user');
     // Reload page to clear any global states if necessary
     // window.location.href = '/login'; 
   },

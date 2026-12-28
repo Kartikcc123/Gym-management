@@ -1,23 +1,30 @@
 import React, { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { Mail, Lock, Dumbbell, ArrowRight } from 'lucide-react';
 import useAuth from '../hooks/useAuth';
 import Input from '../components/common/Input';
 import Button from '../components/common/Button';
 import BackButton from '../components/common/BackButton';
-import ForgotPassword from './ForgotPassword';
 
 const Login = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const { login, isLoading, error } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await login(email, password);
-      navigate('/dashboard');
+      const loggedInUser = await login(email, password);
+      const from = location.state?.from?.pathname;
+      if (from && from !== '/login' && from !== '/register') {
+        navigate(from, { replace: true });
+      } else if (['admin', 'manager'].includes(loggedInUser?.role)) {
+        navigate('/admin', { replace: true });
+      } else {
+        navigate('/dashboard', { replace: true });
+      }
     } catch (err) {
       console.error("Login failed:", err);
     }
@@ -78,7 +85,7 @@ const Login = () => {
                 <input type="checkbox" className="accent-red-600" />
                 Remember me
               </label>
-              <Link to="/ForgotPassword" className="hover:text-red-500 transition-colors">
+              <Link to="/forgotpassword" className="hover:text-red-500 transition-colors">
                 Forgot Password?
               </Link>
             </div>

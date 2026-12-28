@@ -1,5 +1,6 @@
-import React, { createContext, useState, useEffect } from 'react';
+import React, { createContext, useState, useEffect, useCallback } from 'react';
 import authService from '../services/authService';
+import userService from '../services/userService';
 
 export const AuthContext = createContext();
 
@@ -8,37 +9,68 @@ export const AuthProvider = ({ children }) => {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // Initialize Session on Load
+  const persistUser = useCallback((userData) => {
+    setUser(userData);
+    if (userData) {
+      localStorage.setItem('user', JSON.stringify(userData));
+    } else {
+      localStorage.removeItem('user');
+    }
+  }, []);
+
+  // Initialize Session on Load & Refresh from Backend if Token Exists
   useEffect(() => {
-    const initializeAuth = () => {
-      // FIX: Use 'user' to match what authService saves
-      const storedUser = localStorage.getItem('user'); 
-      
+    let isMounted = true;
+
+    const initializeAuth = async () => {
+      const storedUser = localStorage.getItem('user');
+      let token = localStorage.getItem('gym_token');
+
       if (storedUser) {
         try {
-            setUser(JSON.parse(storedUser));
+          const parsed = JSON.parse(storedUser);
+          const normalizedUser = parsed?.user || parsed;
+          if (!token && parsed?.token) {
+            token = parsed.token;
+            localStorage.setItem('gym_token', token);
+          }
+          if (isMounted) setUser(normalizedUser);
         } catch (e) {
-            console.error("Data corruption detected");
-            localStorage.removeItem('user'); // Clear bad data
+          console.error('Data corruption detected');
+          localStorage.removeItem('user');
         }
       }
-      setIsLoading(false);
+
+      if (token) {
+        try {
+          const data = await authService.getMe();
+          if (isMounted && data?.user) {
+            persistUser(data.user);
+          }
+        } catch (err) {
+          if (err.response?.status === 401 && isMounted) {
+            authService.logout();
+            persistUser(null);
+          }
+        }
+      }
+
+      if (isMounted) setIsLoading(false);
     };
+
     initializeAuth();
-  }, []);
+    return () => {
+      isMounted = false;
+    };
+  }, [persistUser]);
 
   // --- LOGIN ---
   const login = async (email, password) => {
     setIsLoading(true);
     setError(null);
     try {
-      // FIX: authService.login returns the data directly. We do NOT use .data here.
       const response = await authService.login(email, password);
-      
-      // If your backend returns { user: {...}, token: '...' }
-      // We don't need to manually setItem here if authService already did it,
-      // but doing it here updates the state instantly.
-      setUser(response.user); 
+      persistUser(response.user);
       return response.user;
     } catch (err) {
       setError(err.response?.data?.message || 'Login failed.');
@@ -53,10 +85,8 @@ export const AuthProvider = ({ children }) => {
     setIsLoading(true);
     setError(null);
     try {
-      // FIX: Same here. authService.register returns the data directly.
       const response = await authService.register(userData);
-      
-      setUser(response.user);
+      persistUser(response.user);
       return response.user;
     } catch (err) {
       setError(err.response?.data?.message || 'Registration failed.');
@@ -69,16 +99,19 @@ export const AuthProvider = ({ children }) => {
   // --- LOGOUT ---
   const logout = () => {
     authService.logout();
-    setUser(null);
-    window.location.href = '/login'; 
+    persistUser(null);
+    window.location.href = '/login';
   };
 
-  // Update Profile Helper
-  const updateProfile = (updates) => {
-    if (!user) return;
-    const updatedUser = { ...user, ...updates };
-    setUser(updatedUser);
-    localStorage.setItem('user', JSON.stringify(updatedUser));
+  // --- UPDATE PROFILE (Persisted to MongoDB) ---
+  const updateProfile = async (updates) => {
+    if (!user) return null;
+    const response = await userService.updateProfile(updates);
+    if (response?.user) {
+      persistUser(response.user);
+      return response.user;
+    }
+    return user;
   };
 
   const value = {
@@ -90,6 +123,7 @@ export const AuthProvider = ({ children }) => {
     register,
     logout,
     updateProfile,
+    setAuthenticatedUser: persistUser,
   };
 
   return (

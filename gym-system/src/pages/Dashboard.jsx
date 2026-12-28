@@ -19,16 +19,23 @@ import UserProfile from '../components/features/dashboard/UserProfile';
 import BillingHistory from '../components/features/dashboard/BillingHistory';
 import SettingsView from '../components/features/dashboard/SettingView';
 import HelpView from '../components/features/dashboard/HelpView';
+import QrScannerModal from '../components/features/dashboard/QrScannerModal';
+import MemberAttendanceView from '../views/MemberAttendanceView';
+import MemberReportView from '../views/MemberReportView';
 
 const Dashboard = () => {
   const { user, logout } = useAuth();
   
-  // Default tab is 'home'. Other valid values: 'workout', 'diet', 'billing', 'profile'
+  // Default tab is 'home'. Other valid values: 'attendance', 'workout', 'diet', 'classes', 'billing', 'profile'
   const [activeTab, setActiveTab] = useState('home');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isScannerOpen, setIsScannerOpen] = useState(false);
+  const [attendanceRefreshKey, setAttendanceRefreshKey] = useState(0);
 
   // --- TRAFFIC CONTROL LOGIC ---
-  const hasActivePlan = user?.plan && user?.plan !== 'none';
+  const hasActivePlan =
+    (user?.subscription?.status === 'active' && user?.subscription?.plan && user.subscription.plan !== 'None') ||
+    (!!user?.plan && String(user.plan).toLowerCase() !== 'none');
 
   if (!hasActivePlan) {
     return <MemberOnboarding />;
@@ -84,18 +91,12 @@ const Dashboard = () => {
       initial={{ opacity: 0, x: 20 }}
       animate={{ opacity: 1, x: 0 }}
       exit={{ opacity: 0, x: -20 }}
-      className="grid grid-cols-1 md:grid-cols-2 gap-8"
+      className="max-w-4xl"
     >
-      <div>
-        <h2 className="text-2xl font-black text-white mb-6 uppercase tracking-tighter">
-          Nutrition Plan
-        </h2>
-        <DietCard mode="full" />
-      </div>
-      {/* You can add a MealLog component here later */}
-      <div className="bg-zinc-900/50 border border-zinc-800 rounded-3xl p-8 flex items-center justify-center text-zinc-500">
-         <p>Meal History Graph (Coming Soon)</p>
-      </div>
+      <h2 className="text-2xl font-black text-white mb-6 uppercase tracking-tighter">
+        Daily Diet Plan
+      </h2>
+      <DietCard mode="full" />
     </motion.div>
   );
 
@@ -115,17 +116,17 @@ const Dashboard = () => {
         )}
       </AnimatePresence>
 
-      {/* Sidebar Navigation */}
-      <div className={`fixed inset-y-0 left-0 z-50 w-64 transform ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full'} md:translate-x-0 transition-transform duration-300 ease-in-out`}>
-        <Sidebar 
-          activeTab={activeTab} 
-          setActiveTab={(tab) => {
-            setActiveTab(tab);
-            setIsMobileMenuOpen(false); // Close menu on selection (mobile)
-          }} 
-          onLogout={logout} 
-        />
-      </div>
+      {/* Sidebar Navigation & Mobile Bottom Bar */}
+      <Sidebar
+        activeTab={activeTab}
+        isMobileMenuOpen={isMobileMenuOpen}
+        setActiveTab={(tab) => {
+          setActiveTab(tab);
+          setIsMobileMenuOpen(false);
+        }}
+        onLogout={logout}
+        onOpenScanner={() => setIsScannerOpen(true)}
+      />
 
       {/* Main Content Area */}
       <main className="flex-1 md:ml-64 relative min-h-screen bg-zinc-950/50">
@@ -137,7 +138,7 @@ const Dashboard = () => {
         />
 
         {/* Scrollable Container */}
-        <div className="relative z-10 h-screen overflow-y-auto scroll-smooth p-6 md:p-10 pb-24">
+        <div className="relative z-10 h-[100dvh] overflow-y-auto overscroll-contain scroll-smooth p-6 md:p-10 pb-28">
           
           {/* Header */}
           <header className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-10">
@@ -184,6 +185,21 @@ const Dashboard = () => {
               <HomeView key="home" />
             )}
 
+            {/* 1B. ATTENDANCE TAB */}
+            {activeTab === 'attendance' && (
+              <motion.div
+                key="attendance"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+              >
+                <MemberAttendanceView
+                  onOpenScanner={() => setIsScannerOpen(true)}
+                  refreshTrigger={attendanceRefreshKey}
+                />
+              </motion.div>
+            )}
+
             {/* 2. WORKOUT TAB */}
             {activeTab === 'workout' && (
               <WorkoutView key="workout" />
@@ -192,6 +208,18 @@ const Dashboard = () => {
             {/* 3. DIET TAB */}
             {activeTab === 'diet' && (
               <DietView key="diet" />
+            )}
+
+            {/* 3A. REPORTS TAB */}
+            {activeTab === 'reports' && (
+              <motion.div
+                key="reports"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+              >
+                <MemberReportView />
+              </motion.div>
             )}
 
             {/* 4. BILLING TAB */}
@@ -233,9 +261,19 @@ const Dashboard = () => {
           </AnimatePresence>
 
           {/* Bottom Spacer for mobile scrolling */}
-          <div className="h-20 md:hidden" />
+          <div className="h-24 md:hidden" />
         </div>
       </main>
+
+      {/* Mobile / Member Counter QR Scanner Modal */}
+      <QrScannerModal
+        isOpen={isScannerOpen}
+        onClose={() => setIsScannerOpen(false)}
+        onSuccess={() => {
+          setAttendanceRefreshKey((k) => k + 1);
+          setActiveTab('attendance');
+        }}
+      />
     </div>
   );
 };

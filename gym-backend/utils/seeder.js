@@ -1,68 +1,68 @@
 const mongoose = require('mongoose');
 const dotenv = require('dotenv');
 const bcrypt = require('bcryptjs');
+const path = require('path');
 
-// Import Models
 const User = require('../models/User');
-const Role = require('../models/Role');
-const Permission = require('../models/Permission');
 
-dotenv.config();
+dotenv.config({ path: path.join(__dirname, '../.env') });
 
-// Connect DB
-mongoose.connect(process.env.MONGO_URI)
-  .then(() => console.log('MongoDB Connected for Seeding...'))
-  .catch(err => { console.error(err); process.exit(1); });
-
-const importData = async () => {
+const seedAdmin = async () => {
   try {
-    // 1. Clear existing data (Optional: Be careful in production!)
-    await Permission.deleteMany();
-    await Role.deleteMany();
-    await User.deleteMany();
+    await mongoose.connect(process.env.MONGO_URI);
+    console.log('MongoDB Connected...');
 
-    console.log('Data Cleared...');
+    // Optional CLI args: node utils/seeder.js [email] [password] [name]
+    const email = (process.argv[2] || process.env.ADMIN_EMAIL || 'admin@ironforge.com').trim().toLowerCase();
+    const password = process.argv[3] || process.env.ADMIN_PASSWORD || 'admin123';
+    const name = process.argv[4] || 'Gym Admin';
 
-    // 2. Create Permissions
-    const permissions = await Permission.insertMany([
-      { name: 'view_dashboard', description: 'Can view admin dashboard' },
-      { name: 'manage_users', description: 'Can ban/delete users' },
-      { name: 'manage_content', description: 'Can edit content' },
-      { name: 'view_audit_logs', description: 'Can view security logs' }
-    ]);
+    const existingUser = await User.findOne({ email });
 
-    const permIds = permissions.map(p => p._id); // Get all permission IDs
+    if (existingUser) {
+      existingUser.role = 'admin';
+      existingUser.status = 'Active';
+      await existingUser.save();
+      console.log(`✅ Existing user promoted to admin: ${email}`);
+      console.log('   Use your existing password to sign in at /login');
+    } else {
+      const salt = await bcrypt.genSalt(10);
+      const hashedPassword = await bcrypt.hash(password, salt);
 
-    // 3. Create Roles
-    const superAdminRole = await Role.create({
-      name: 'SuperAdmin',
-      permissions: permIds // SuperAdmin gets ALL permissions
-    });
+      const startDate = new Date();
+      const endDate = new Date(startDate);
+      endDate.setFullYear(endDate.getFullYear() + 1);
 
-    const moderatorRole = await Role.create({
-      name: 'Moderator',
-      permissions: [permIds[0], permIds[2]] // Only dashboard & content
-    });
+      await User.create({
+        name,
+        email,
+        password: hashedPassword,
+        role: 'admin',
+        membershipPlan: 'Platinum',
+        status: 'Active',
+        subscription: {
+          plan: 'Platinum',
+          status: 'active',
+          price: 7999,
+          currency: 'INR',
+          paymentMethod: 'cash',
+          startDate,
+          endDate,
+        },
+      });
 
-    // 4. Create Super Admin User
-    const salt = await bcrypt.genSalt(10);
-    const hashedPassword = await bcrypt.hash('admin123', salt); // Change this password!
+      console.log('✅ Admin account created!');
+      console.log(`   Email:    ${email}`);
+      console.log(`   Password: ${password}`);
+      console.log('   Sign in at http://localhost:5173/login (redirects to /admin)');
+    }
 
-    await User.create({
-      email: 'admin@example.com',
-      password: hashedPassword,
-      role: superAdminRole._id,
-      isBanned: false
-    });
-
-    console.log('✅ Seeding Complete! Login with: admin@example.com / admin123');
-    process.exit();
-
+    await mongoose.connection.close();
+    process.exit(0);
   } catch (error) {
-    console.error('❌ Seeding Failed:', error);
+    console.error('❌ Admin seed failed:', error.message);
     process.exit(1);
   }
 };
 
-// Run the function
-importData();
+seedAdmin();

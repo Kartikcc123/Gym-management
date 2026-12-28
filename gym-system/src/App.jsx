@@ -17,7 +17,9 @@ import GymSettings from './pages/owner/GymSettings';
 import Billing from './pages/owner/Billing';
 import FinanceView from './views/FinanceView';
 import BlogView from './views/BlogView';
-// Components
+
+// Route Guards
+import ProtectedRoute from './components/auth/ProtectedRoute';
 import RoleRoute from './components/auth/RoleRoute';
 
 const App = () => {
@@ -29,19 +31,22 @@ const App = () => {
       <Route path="/register" element={<Register />} />
       <Route path="/forgotpassword" element={<ForgotPassword />} />
       <Route path="/reset-password/:token" element={<ResetPassword />} />
+      <Route path="/AboutUs" element={<AboutUs />} />
       <Route path="/BlogView" element={<BlogView />} />
 
-      {/* Private/Member Routes */}
-      {/* (In a real app, we would wrap this in a <ProtectedRoute> component) */}
-      <Route path="/dashboard" element={<Dashboard />} />
-      <Route path="/AboutUs" element={<AboutUs />} />
-      <Route path="/payment" element={<PaymentPage />} />
-      <Route path="/plan-details" element={<PlanDetails />} />
-      <Route path="/admin" element={<AdminPanel />} />
-      <Route path="/owner/profile" element={<OwnerProfile />} />
-      <Route path="/owner/settings" element={<GymSettings />} />
-      <Route path="/owner/billing" element={<Billing />} />
+      {/* Authenticated Member Routes */}
+      <Route element={<ProtectedRoute />}>
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/plan-details" element={<PlanDetails />} />
+        <Route path="/payment" element={<PaymentPage />} />
+      </Route>
+
+      {/* Admin / Manager Protected Routes */}
       <Route element={<RoleRoute allowedRoles={['admin', 'manager']} />}>
+        <Route path="/admin" element={<AdminPanel />} />
+        <Route path="/owner/profile" element={<OwnerProfile />} />
+        <Route path="/owner/settings" element={<GymSettings />} />
+        <Route path="/owner/billing" element={<Billing />} />
         <Route path="/finance" element={<FinanceView />} />
       </Route>
 

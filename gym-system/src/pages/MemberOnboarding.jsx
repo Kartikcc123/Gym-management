@@ -14,20 +14,16 @@ const MemberOnboarding = () => {
 
   // Handler: When a user selects a plan
   const handleSubscribe = (planName, calculatedPrice) => {
-  
-  // If PlanSelection sent a price (e.g., "₹7431"), use it.
-  // Otherwise, fallback to defaults (safety check)
-  let finalPrice = calculatedPrice; 
+    let finalPrice = calculatedPrice;
 
-  if (!finalPrice) {
-      if (planName === 'Silver') finalPrice = '$49';
-      else if (planName === 'Gold') finalPrice = '$89';
-      else if (planName === 'Platinum') finalPrice = '$129';
-  }
+    if (!finalPrice) {
+      if (planName === 'Silver') finalPrice = '₹2,999';
+      else if (planName === 'Gold') finalPrice = '₹4,999';
+      else if (planName === 'Platinum') finalPrice = '₹7,999';
+    }
 
-  // Pass the DYNAMIC price to the next page
-  navigate('/plan-details', { state: { plan: planName, price: finalPrice } });
-};
+    navigate('/plan-details', { state: { plan: planName, price: finalPrice } });
+  };
 
   // If user wants to edit profile/logout
   if (showProfile) {

@@ -3,6 +3,7 @@ const bcrypt = require('bcryptjs');
 const crypto = require('crypto');
 const nodemailer = require('nodemailer'); // Ensure you ran: npm install nodemailer
 const User = require('../models/User');
+const { formatUserResponse } = require('../utils/formatUser');
 
 // --- Helper: Generate JWT ---
 const generateToken = (id) => {
@@ -42,12 +43,7 @@ const registerUser = async (req, res) => {
 
     if (user) {
       res.status(201).json({
-        user: {
-          id: user._id,
-          name: user.name,
-          email: user.email,
-          role: user.role,
-        },
+        user: formatUserResponse(user),
         token: generateToken(user._id),
       });
     } else {
@@ -70,13 +66,7 @@ const loginUser = async (req, res) => {
 
     if (user && (await bcrypt.compare(password, user.password))) {
       res.json({
-        user: {
-          id: user._id,
-          name: user.name,
-          email: user.email,
-          role: user.role,
-          subscription: user.subscription
-        },
+        user: formatUserResponse(user),
         token: generateToken(user._id),
       });
     } else {
@@ -92,7 +82,7 @@ const loginUser = async (req, res) => {
 // =========================================================================
 const getMe = async (req, res) => {
   res.status(200).json({
-    user: req.user
+    user: formatUserResponse(req.user),
   });
 };
 
@@ -124,8 +114,9 @@ const forgotPassword = async (req, res) => {
 
     await user.save({ validateBeforeSave: false });
 
-    // 3. Create URL
-    const resetUrl = `http://localhost:5173/reset-password/${resetToken}`;
+    // 3. Create URL (env-driven for production safety)
+    const frontendBase = (process.env.FRONTEND_URL || 'http://localhost:5173').replace(/\/+$/, '');
+    const resetUrl = `${frontendBase}/reset-password/${resetToken}`;
 
     // 4. Send Email
     // Check for credentials
