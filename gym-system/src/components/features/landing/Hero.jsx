@@ -1,74 +1,115 @@
-// src/components/features/landing/Hero.jsx
 import React from 'react';
-import { motion } from 'framer-motion';
-import { useNavigate } from 'react-router-dom';
-import { Play, Activity } from 'lucide-react';
-import Button from '../../common/Button';
+import { Link } from 'react-router-dom';
+import { useReducedMotion } from 'framer-motion';
+import { ArrowUpRight, Star, User } from 'lucide-react';
+import AnimatedCounter from '../../ui/Animatedcounter';
+import heroAthlete from '../../../assets/hero-athlete.png';
 
-const Hero = () => {
-  const navigate = useNavigate();
+const STATS = [
+  { label: 'Active Members', value: 1850, suffix: '+' },
+  { label: 'Certified Coaches', value: 24, suffix: '' },
+  { label: 'Weekly Group Classes', value: 65, suffix: '+' },
+  { label: 'Member Success Rate', value: 96, suffix: '%' },
+];
+
+// Fill in only with real figures, e.g. { count: '5K+', rating: '4.8/5' }.
+// While null, the hero shows your member and coach numbers instead.
+const REVIEWS = null;
+
+const order = (i) => ({ '--i': i });
+
+/** Overlapping circles: coach initials when loaded, neutral icons otherwise. */
+const Avatars = ({ people }) => (
+  <span className="lp-avatars" aria-hidden="true">
+    {[0, 1, 2].map((i) => (
+      <span key={i}>{people[i]?.name?.charAt(0) ?? <User size={14} />}</span>
+    ))}
+  </span>
+);
+
+const Hero = ({ trainers = [] }) => {
+  const reduced = useReducedMotion();
 
   return (
-    <div className="relative h-screen w-full overflow-hidden flex items-center justify-center bg-black">
-      {/* Background Image with Overlay */}
-      <div 
-        className="absolute inset-0 z-0 bg-cover bg-center opacity-40 scale-105"
-        style={{ backgroundImage: "url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=2070&auto=format&fit=crop')" }}
-      />
-      <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent z-0" />
-      
-      {/* Content */}
-      <div className="relative z-10 container mx-auto px-6 text-center">
-        <motion.div 
-          initial={{ opacity: 0, y: 50 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-        >
-          <h2 className="text-red-500 font-bold tracking-[0.2em] text-sm md:text-lg mb-4 uppercase">
-            Evolution Starts Here
-          </h2>
-          <h1 className="text-5xl md:text-8xl font-black text-white italic uppercase leading-none mb-8">
-            Sculpt Your <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-white">Future Self</span>
-          </h1>
-          <p className="text-gray-400 max-w-2xl mx-auto mb-10 text-lg">
-            Experience the next generation of fitness. AI-driven analytics, professional coaching, and a community that pushes past limits.
-          </p>
-          
-          <div className="flex flex-col md:flex-row gap-4 justify-center items-center">
-            <Button 
-              variant="primary" 
-              size="lg" 
-              onClick={() => navigate('/dashboard')}
-              className="shadow-[0_0_20px_rgba(220,38,38,0.4)]"
-            >
-              Start Free Trial
-            </Button>
-            
-            <Button variant="ghost" size="lg" icon={Play}>
-              Watch Video
-            </Button>
-          </div>
-        </motion.div>
-      </div>
+    <section className="lp-hero">
+      <div className="lp-hero__stage">
+        {/* z1: edge-to-edge wordmark */}
+        <svg className="lp-hero__word" viewBox="0 0 1000 175" aria-hidden="true">
+          <defs>
+            <linearGradient id="lp-word" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#fff" stopOpacity="0.34" />
+              <stop offset="1" stopColor="#fff" stopOpacity="0.03" />
+            </linearGradient>
+          </defs>
+          <text x="6" y="170" textLength="988" lengthAdjust="spacingAndGlyphs" fill="url(#lp-word)">IRONPULSE</text>
+        </svg>
 
-      {/* Floating 3D Element */}
-      <motion.div 
-        animate={{ y: [0, -20, 0] }}
-        transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute bottom-20 right-10 md:right-32 hidden md:block"
-      >
-        <div className="bg-zinc-900/80 backdrop-blur-md p-4 rounded-xl border border-zinc-800 shadow-2xl flex items-center gap-4 w-64">
-          <div className="bg-red-600/20 p-3 rounded-full text-red-500">
-            <Activity size={24} />
+        <div className="lp-wrap lp-hero__grid">
+          <div className="lp-hero__heading">
+            <h1 className="lp-hero__title">
+              <span className="lp-hero__line"><span style={order(0)}>PULSE your </span></span>
+              <span className="lp-hero__line"><span style={order(1)}><em>strongest</em> </span></span>
+              <span className="lp-hero__line"><span style={order(2)}>self.</span></span>
+            </h1>
+
+            <div className="lp-proof lp-enter" style={order(3)}>
+              <p>
+                <strong>{REVIEWS ? REVIEWS.count : '1,850+'}</strong>
+                <span>{REVIEWS ? 'Verified Reviews' : 'Active Members'}</span>
+              </p>
+              <Avatars people={[]} />
+            </div>
+
+            <p className="lp-tags lp-enter" style={order(4)}>
+              Expert Coaches <i aria-hidden="true" /> Fitness Goals
+            </p>
           </div>
-          <div>
-            <p className="text-gray-400 text-xs uppercase">Live Status</p>
-            <p className="text-white font-bold text-lg">500+ Active Members</p>
+
+          {/* z2: athlete */}
+          <div className="lp-hero__figure lp-hero__figure--cutout">
+            <img src={heroAthlete} alt="IRONPULSE athlete lifting dumbbells" width="469" height="519" fetchpriority="high" />
+          </div>
+
+          <div className="lp-hero__copy">
+            <div className="lp-rating lp-enter" style={order(2)}>
+              <Avatars people={trainers} />
+              <span>
+                {REVIEWS && <b><Star size={12} fill="currentColor" aria-hidden="true" /> {REVIEWS.rating}</b>}
+                24 Certified Coaches
+              </span>
+            </div>
+
+            <div className="lp-hero__pitch">
+              <p className="lp-enter" style={order(3)}>
+                Precision programming, elite coaches, smart QR check-ins, and real-time nutrition &amp; workout
+                tracking—all under one roof.
+              </p>
+              <div className="lp-hero__actions lp-enter" style={order(4)}>
+                <Link to="/contact" className="lp-btn lp-btn--primary">
+                  Book Free Trial <ArrowUpRight size={18} aria-hidden="true" />
+                </Link>
+                <Link to="/plans" className="lp-btn lp-btn--ghost">Explore Memberships</Link>
+              </div>
+            </div>
           </div>
         </div>
-      </motion.div>
-    </div>
+      </div>
+
+      <div className="lp-wrap lp-hero__bar">
+        <div className="lp-stats">
+          {STATS.map((s) => (
+            <div key={s.label}>
+              <strong>
+                {reduced
+                  ? `${s.value.toLocaleString('en-IN')}${s.suffix}`
+                  : <AnimatedCounter target={s.value} suffix={s.suffix} />}
+              </strong>
+              <span>{s.label}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 };
 
