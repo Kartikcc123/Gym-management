@@ -253,9 +253,9 @@ const AdminReportView = () => {
     }
 
     // --- 6. OFFICIAL LETTERHEAD FOOTER & SIGNATURE ---
-    drawGymLetterheadFooter(doc, refId, 'IronForge Gym Administration');
+    drawGymLetterheadFooter(doc, refId, 'IRONPULSE Gym Administration');
 
-    doc.save(`IronForge_Gym_Report_${period}_${new Date().toISOString().slice(0, 10)}.pdf`);
+    doc.save(`IRONPULSE_Gym_Report_${period}_${new Date().toISOString().slice(0, 10)}.pdf`);
   };
 
   return (
@@ -520,7 +520,7 @@ const AdminReportView = () => {
               </div>
               <div>
                 <h3 className="text-base font-bold text-white">
-                  Official IronForge Gym Letterhead Report Ready
+                  Official IRONPULSE Gym Letterhead Report Ready
                 </h3>
                 <p className="text-xs text-zinc-400 mt-0.5">
                   Automatically includes gym letterhead header, GST/contact block, reference number, financial &amp; trainer tables, and authorized signatory footer.

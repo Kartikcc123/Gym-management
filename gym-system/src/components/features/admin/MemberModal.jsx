@@ -1,64 +1,79 @@
-import React from 'react';
+import React, { useId } from 'react';
 import { X, Save } from 'lucide-react';
 
+const FIELD =
+  'w-full rounded-xl border border-white/10 bg-[#111310] px-4 py-3 text-sm text-white outline-none transition-colors focus:border-[#D5F34B] [color-scheme:dark]';
+const LABEL = 'block text-xs font-semibold text-[#a9afa2]';
+
 const MemberModal = ({ onClose }) => {
+  const titleId = useId();
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 animate-in fade-in">
-      <div className="bg-zinc-900 border border-zinc-800 rounded-2xl w-full max-w-2xl overflow-hidden shadow-2xl">
-        
-        {/* Header */}
-        <div className="p-6 border-b border-zinc-800 flex justify-between items-center">
-          <h2 className="text-xl font-bold text-white">New Member Registration</h2>
-          <button onClick={onClose}><X className="text-zinc-500 hover:text-white" /></button>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm animate-in fade-in">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        className="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#1a1d18] shadow-2xl"
+      >
+        <div className="flex items-center justify-between border-b border-white/10 p-6">
+          <h2 id={titleId} className="text-xl font-semibold tracking-tight text-white">New Member Registration</h2>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close"
+            className="rounded-full bg-white/5 p-2 text-[#a9afa2] transition-colors hover:bg-white/10 hover:text-white"
+          >
+            <X size={18} />
+          </button>
         </div>
 
-        {/* Form Body */}
-        <div className="p-8 grid grid-cols-1 md:grid-cols-2 gap-6">
-           <Input label="Full Name" placeholder="Ex: Arjun Das" />
-           <Input label="Phone Number" placeholder="+91 98765 43210" />
-           <Input label="Email Address" placeholder="arjun@email.com" />
-           
-           <div className="space-y-2">
-             <label className="text-xs font-bold text-zinc-500 uppercase">Membership Plan</label>
-             <select className="w-full bg-zinc-950 border border-zinc-800 text-white rounded-xl px-4 py-3 outline-none focus:border-red-600">
-                <option>Gold Plan (Yearly) - ₹12,000</option>
-                <option>Silver Plan (Monthly) - ₹1,500</option>
-                <option>Personal Training - ₹5,000</option>
-             </select>
-           </div>
+        <div className="grid grid-cols-1 gap-5 overflow-y-auto p-6 md:grid-cols-2">
+          <Input label="Full Name" placeholder="Ex: Arjun Das" />
+          <Input label="Phone Number" type="tel" placeholder="+91 98765 43210" />
+          <Input label="Email Address" type="email" placeholder="arjun@email.com" />
 
-           <Input label="Start Date" type="date" />
-           
-           <div className="space-y-2">
-             <label className="text-xs font-bold text-zinc-500 uppercase">Assign Branch</label>
-             <select className="w-full bg-zinc-950 border border-zinc-800 text-white rounded-xl px-4 py-3 outline-none focus:border-red-600">
-                <option>Main Branch (Bhilwara)</option>
-                <option>City Center</option>
-             </select>
-           </div>
+          <label className="block space-y-2">
+            <span className={LABEL}>Membership Plan</span>
+            <select className={FIELD}>
+              <option>Gold Plan (Yearly) - ₹12,000</option>
+              <option>Silver Plan (Monthly) - ₹1,500</option>
+              <option>Personal Training - ₹5,000</option>
+            </select>
+          </label>
+
+          <Input label="Start Date" type="date" />
+
+          <label className="block space-y-2">
+            <span className={LABEL}>Assign Branch</span>
+            <select className={FIELD}>
+              <option>Main Branch (Bhilwara)</option>
+              <option>City Center</option>
+            </select>
+          </label>
         </div>
 
-        {/* Footer */}
-        <div className="p-6 border-t border-zinc-800 flex justify-end gap-4 bg-zinc-950">
-           <button onClick={onClose} className="text-zinc-400 hover:text-white font-bold text-sm px-4">Cancel</button>
-           <button className="bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-xl font-bold flex items-center gap-2 shadow-lg shadow-red-900/20">
-              <Save size={18} /> Register Member
-           </button>
+        <div className="flex justify-end gap-3 border-t border-white/10 p-6">
+          <button type="button" onClick={onClose} className="rounded-full px-5 text-sm font-semibold text-[#a9afa2] transition-colors hover:text-white">
+            Cancel
+          </button>
+          <button
+            type="button"
+            className="flex items-center gap-2 rounded-full bg-[#D5F34B] px-6 py-3 text-sm font-bold text-black transition hover:bg-[#C6E63B] active:scale-[0.98]"
+          >
+            <Save size={16} /> Register Member
+          </button>
         </div>
       </div>
     </div>
   );
 };
 
-const Input = ({ label, placeholder, type = "text" }) => (
-  <div className="space-y-2">
-    <label className="text-xs font-bold text-zinc-500 uppercase">{label}</label>
-    <input 
-      type={type} 
-      placeholder={placeholder}
-      className="w-full bg-zinc-950 border border-zinc-800 text-white rounded-xl px-4 py-3 outline-none focus:border-red-600 focus:ring-1 focus:ring-red-600 transition-all"
-    />
-  </div>
+const Input = ({ label, placeholder, type = 'text' }) => (
+  <label className="block space-y-2">
+    <span className={LABEL}>{label}</span>
+    <input type={type} placeholder={placeholder} className={FIELD} />
+  </label>
 );
 
 export default MemberModal;

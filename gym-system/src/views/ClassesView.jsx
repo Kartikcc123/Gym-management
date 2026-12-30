@@ -109,7 +109,7 @@ const ClassesView = ({ isAdmin = false }) => {
           <p className="text-sm text-zinc-400">
             {isAdmin
               ? 'Schedule sessions and track member bookings.'
-              : 'Reserve your spot in upcoming IronForge classes.'}
+              : 'Reserve your spot in upcoming IRONPULSE classes.'}
           </p>
         </div>
 

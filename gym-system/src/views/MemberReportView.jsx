@@ -43,7 +43,7 @@ const MemberReportView = () => {
   const breakdown = report?.dailyBreakdown || [];
 
   // =========================================================================
-  // DOWNLOAD MEMBER REPORT ON OFFICIAL IRONFORGE GYM LETTERHEAD
+  // DOWNLOAD MEMBER REPORT ON OFFICIAL IRONPULSE GYM LETTERHEAD
   // =========================================================================
   const handleDownloadLetterheadPDF = () => {
     if (!report) return;
@@ -166,7 +166,7 @@ const MemberReportView = () => {
 
     breakdown.forEach((row, idx) => {
       if (y > pageHeight - 38) {
-        drawGymLetterheadFooter(doc, refId, 'IronForge Head Coach & Admin');
+        drawGymLetterheadFooter(doc, refId, 'IRONPULSE Head Coach & Admin');
         doc.addPage();
         // Continuation top bar
         doc.setFillColor(220, 38, 38);
@@ -174,7 +174,7 @@ const MemberReportView = () => {
         doc.setFontSize(9);
         doc.setFont(undefined, 'bold');
         doc.setTextColor(40, 40, 48);
-        doc.text(`IRONFORGE GYM & FITNESS — ${profile.name || 'Member'} (${period.toUpperCase()} REPORT CONT.)`, 14, 12);
+        doc.text(`IRONPULSE GYM & FITNESS — ${profile.name || 'Member'} (${period.toUpperCase()} REPORT CONT.)`, 14, 12);
         y = drawTableHeader(17);
       }
 
@@ -202,10 +202,10 @@ const MemberReportView = () => {
       y += 6.6;
     });
 
-    drawGymLetterheadFooter(doc, refId, 'IronForge Head Coach & Admin');
+    drawGymLetterheadFooter(doc, refId, 'IRONPULSE Head Coach & Admin');
 
     const safeName = String(profile.name || 'Member').replace(/[^a-z0-9]+/gi, '_');
-    doc.save(`IronForge_Member_Report_${safeName}_${period}_${new Date().toISOString().slice(0, 10)}.pdf`);
+    doc.save(`IRONPULSE_Member_Report_${safeName}_${period}_${new Date().toISOString().slice(0, 10)}.pdf`);
   };
 
   return (
@@ -341,7 +341,7 @@ const MemberReportView = () => {
               </div>
               <div>
                 <h3 className="text-sm font-bold text-white">
-                  Official IronForge Gym Letterhead Report
+                  Official IRONPULSE Gym Letterhead Report
                 </h3>
                 <p className="text-xs text-zinc-400 mt-0.5">
                   Download or print your {period} attendance, diet, and workout performance report on official gym letterhead.
