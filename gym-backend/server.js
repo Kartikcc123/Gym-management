@@ -78,7 +78,7 @@ app.use("/api/v1/posts", require("./routes/postRoutes"));
    HEALTH CHECK
 ====================== */
 app.get("/", (req, res) => {
-  res.status(200).send("🚀 IronForge Gym API Running");
+  res.status(200).send("🚀 IRONPULSE Gym API Running");
 });
 
 /* ======================

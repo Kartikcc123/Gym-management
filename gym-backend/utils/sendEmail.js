@@ -19,7 +19,7 @@ const sendEmail = async (options) => {
     // HTML version (optional)
     html: `
       <div style="font-family: Arial, sans-serif; padding: 20px; color: #333;">
-        <h2 style="color: #dc2626;">IronForge Password Reset</h2>
+        <h2 style="color: #dc2626;">IRONPULSE Password Reset</h2>
         <p>You requested a password reset. Please click the button below:</p>
         <a href="${options.url}" style="background-color: #dc2626; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; display: inline-block; margin: 20px 0;">Reset Password</a>
         <p>If you did not request this email, please ignore it.</p>

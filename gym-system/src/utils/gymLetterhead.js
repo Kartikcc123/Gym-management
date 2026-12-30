@@ -29,7 +29,7 @@ export const drawGymLetterheadHeader = (doc, { reportTitle, periodLabel, refPref
   // Gym Name & Tagline
   doc.setFontSize(20);
   doc.setTextColor(255, 255, 255);
-  doc.text('IRONFORGE GYM & FITNESS', 35, 17);
+  doc.text('IRONPULSE GYM & FITNESS', 35, 17);
   doc.setFontSize(8.5);
   doc.setFont(undefined, 'normal');
   doc.setTextColor(200, 200, 210);
@@ -39,8 +39,8 @@ export const drawGymLetterheadHeader = (doc, { reportTitle, periodLabel, refPref
   doc.setFontSize(8);
   doc.setTextColor(210, 210, 220);
   doc.text('123 Iron Street, Fitness Hub, India', pageWidth - 14, 14, { align: 'right' });
-  doc.text('Phone: +91 98765 43210  |  admin@ironforge.com', pageWidth - 14, 19.5, { align: 'right' });
-  doc.text('www.ironforgegym.com  |  GSTIN: 08AABCI1234F1Z5', pageWidth - 14, 25, { align: 'right' });
+  doc.text('Phone: +91 98765 43210  |  admin@IRONPULSE.com', pageWidth - 14, 19.5, { align: 'right' });
+  doc.text('www.IRONPULSEgym.com  |  GSTIN: 08AABCI1234F1Z5', pageWidth - 14, 25, { align: 'right' });
 
   // Document Title Bar
   const titleY = 49;
@@ -65,7 +65,7 @@ export const drawGymLetterheadHeader = (doc, { reportTitle, periodLabel, refPref
 export const drawGymLetterheadFooter = (
   doc,
   refId,
-  signatorySubtitle = 'IronForge Gym Administration'
+  signatorySubtitle = 'IRONPULSE Gym Administration'
 ) => {
   const pageWidth = doc.internal.pageSize.getWidth();
   const pageHeight = doc.internal.pageSize.getHeight();
@@ -77,7 +77,7 @@ export const drawGymLetterheadFooter = (
   doc.setFontSize(8);
   doc.setFont(undefined, 'normal');
   doc.setTextColor(110, 110, 120);
-  doc.text('System-generated official report from IronForge Gym Management Software.', 14, footerY + 7);
+  doc.text('System-generated official report from IRONPULSE Gym Management Software.', 14, footerY + 7);
   doc.text(`Document Ref: ${refId}`, 14, footerY + 12);
 
   // Signature Block
@@ -175,7 +175,7 @@ export const downloadGymFinalBillPDF = (jsPDFClass, {
   const pageWidth = doc.internal.pageSize.getWidth();
   const safeInvoiceId = String(invoiceId || `INV-${Date.now().toString().slice(-6)}`).replace(/^#/, '');
 
-  // 1. Official IronForge Gym Letterhead Banner
+  // 1. Official IRONPULSE Gym Letterhead Banner
   doc.setFillColor(18, 18, 22);
   doc.rect(0, 0, pageWidth, 40, 'F');
   doc.setFillColor(220, 38, 38);
@@ -192,7 +192,7 @@ export const downloadGymFinalBillPDF = (jsPDFClass, {
 
   // Gym Brand & Contact
   doc.setFontSize(20);
-  doc.text('IRONFORGE GYM & FITNESS', 35, 17);
+  doc.text('IRONPULSE GYM & FITNESS', 35, 17);
   doc.setFontSize(8.5);
   doc.setFont(undefined, 'normal');
   doc.setTextColor(200, 200, 210);
@@ -201,7 +201,7 @@ export const downloadGymFinalBillPDF = (jsPDFClass, {
   doc.setFontSize(8);
   doc.setTextColor(210, 210, 220);
   doc.text('123 Iron Street, Fitness Hub, India', pageWidth - 14, 14, { align: 'right' });
-  doc.text('Phone: +91 98765 43210  |  billing@ironforge.com', pageWidth - 14, 19.5, { align: 'right' });
+  doc.text('Phone: +91 98765 43210  |  billing@IRONPULSE.com', pageWidth - 14, 19.5, { align: 'right' });
   doc.text('GSTIN: 08AABCI1234F1Z5  |  SAC: 999723', pageWidth - 14, 25, { align: 'right' });
 
   // 2. Final Bill Title Strip
@@ -406,7 +406,7 @@ export const downloadGymFinalBillPDF = (jsPDFClass, {
   doc.text(numberToWordsINR(grandTotal), 54, y + 6.8);
 
   // 6. Official Gym Letterhead Footer
-  drawGymLetterheadFooter(doc, safeInvoiceId, 'IronForge Accounts & Billing');
+  drawGymLetterheadFooter(doc, safeInvoiceId, 'IRONPULSE Accounts & Billing');
 
-  doc.save(`IronForge_Final_Bill_${safeInvoiceId}.pdf`);
+  doc.save(`IRONPULSE_Final_Bill_${safeInvoiceId}.pdf`);
 };

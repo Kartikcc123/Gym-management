@@ -1,4 +1,4 @@
-# IronForge / IronCore Gym Management — Project Audit Report
+# IRONPULSE / IronCore Gym Management — Project Audit Report
 
 **Repository:** `Gym-management`  
 **Audit Date:** December 28, 2026
