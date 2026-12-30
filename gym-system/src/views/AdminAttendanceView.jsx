@@ -25,7 +25,7 @@ const AdminAttendanceView = () => {
 
   const [data, setData] = useState({
     date: getTodayDateString(),
-    counterQrValue: 'IRONFORGE:COUNTER:MAIN',
+    counterQrValue: 'IRONPULSE:COUNTER:MAIN',
     summary: {
       totalMembers: 0,
       presentCount: 0,
@@ -43,7 +43,7 @@ const AdminAttendanceView = () => {
       const res = await fitnessService.getAdminAttendance(selectedDate);
       setData({
         date: res.date || selectedDate,
-        counterQrValue: res.counterQrValue || 'IRONFORGE:COUNTER:MAIN',
+        counterQrValue: res.counterQrValue || 'IRONPULSE:COUNTER:MAIN',
         summary: res.summary || {
           totalMembers: 0,
           presentCount: 0,
@@ -91,7 +91,7 @@ const AdminAttendanceView = () => {
         await fitnessService.checkIn({ memberId: member.memberId, method: 'manual' });
       } else if (member.userId) {
         await fitnessService.checkIn({
-          qrCode: `IRONFORGE:MEMBER:${member.userId}`,
+          qrCode: `IRONPULSE:MEMBER:${member.userId}`,
           method: 'manual',
         });
       }
@@ -245,7 +245,7 @@ const AdminAttendanceView = () => {
                 Reception Counter Check-In
               </p>
               <h3 className="text-xl font-black italic uppercase text-white mt-1">
-                IronForge Counter QR
+                IRONPULSE Counter QR
               </h3>
               <p className="text-xs text-zinc-400 mt-1">
                 Members scan this QR from their mobile app scanner to mark attendance.

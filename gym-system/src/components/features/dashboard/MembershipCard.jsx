@@ -20,7 +20,7 @@ const MembershipCard = ({ user }) => {
     ? `IF-${String(user.id).slice(-6).toUpperCase()}`
     : 'IF-000000';
 
-  const qrPayload = user?.id ? `IRONFORGE:MEMBER:${user.id}` : 'IRONFORGE:GUEST';
+  const qrPayload = user?.id ? `IRONPULSE:MEMBER:${user.id}` : 'IRONPULSE:GUEST';
 
   const validThru = user?.subscription?.endDate
     ? new Date(user.subscription.endDate).toLocaleDateString('en-IN', {
@@ -52,38 +52,38 @@ const MembershipCard = ({ user }) => {
         <motion.div
           initial={{ rotateY: 0 }}
           whileHover={{ rotateY: 4 }}
-          className="relative h-56 w-full rounded-2xl overflow-hidden shadow-2xl transition-all duration-500 bg-gradient-to-br from-zinc-100 to-zinc-300 text-black p-6 flex flex-col justify-between"
+          className="relative h-56 w-full rounded-2xl overflow-hidden shadow-2xl transition-all duration-500 bg-gradient-to-br from-zinc-900 to-black border border-zinc-800 text-white p-6 flex flex-col justify-between"
         >
           {/* Card Header */}
           <div className="flex justify-between items-start">
             <div>
-              <h3 className="text-xl font-black italic tracking-tighter">
-                IRON<span className="text-red-600">FORGE</span>
+              <h3 className="text-xl font-black italic tracking-tighter text-white">
+                IRON<span className="text-[#D5F34B]">PULSE</span>
               </h3>
-              <span className="text-[10px] font-bold uppercase tracking-widest text-zinc-500">
+              <span className="text-[10px] font-bold uppercase tracking-widest text-zinc-400">
                 {planName}
               </span>
             </div>
-            <Wifi size={20} className="text-zinc-400 rotate-90" />
+            <Wifi size={20} className="text-[#D5F34B] rotate-90" />
           </div>
 
           {/* Card Body (Real Scannable QR) */}
           <div className="flex items-center gap-5">
-            <div className="bg-white p-2 rounded-lg shadow-sm border border-zinc-200">
+            <div className="bg-white p-2 rounded-lg shadow-sm border border-[#D5F34B]/40">
               <QRCodeSVG value={qrPayload} size={68} level="M" />
             </div>
             <div>
-              <p className="text-[10px] uppercase text-zinc-500 font-bold mb-1">Member ID</p>
-              <p className="font-mono text-lg font-bold tracking-wider">{memberCode}</p>
+              <p className="text-[10px] uppercase text-zinc-400 font-bold mb-1">Member ID</p>
+              <p className="font-mono text-lg font-bold tracking-wider text-white">{memberCode}</p>
               <div className="flex items-center gap-2 mt-2">
                 <span
                   className={`w-2 h-2 rounded-full ${
-                    isActive ? 'bg-green-500 animate-pulse' : 'bg-red-500'
+                    isActive ? 'bg-[#D5F34B] animate-pulse' : 'bg-red-500'
                   }`}
                 />
                 <span
                   className={`text-xs font-bold uppercase ${
-                    isActive ? 'text-green-700' : 'text-red-700'
+                    isActive ? 'text-[#D5F34B]' : 'text-red-400'
                   }`}
                 >
                   {isActive ? 'Access Granted' : 'Inactive'}
@@ -93,14 +93,14 @@ const MembershipCard = ({ user }) => {
           </div>
 
           {/* Card Footer */}
-          <div className="flex justify-between items-end border-t border-zinc-300/50 pt-4">
+          <div className="flex justify-between items-end border-t border-zinc-800 pt-4">
             <div>
-              <p className="text-[10px] uppercase text-zinc-500 font-bold">Holder</p>
-              <p className="font-bold text-sm">{user?.name || 'Member'}</p>
+              <p className="text-[10px] uppercase text-zinc-400 font-bold">Holder</p>
+              <p className="font-bold text-sm text-white">{user?.name || 'Member'}</p>
             </div>
             <div className="text-right">
-              <p className="text-[10px] uppercase text-zinc-500 font-bold">Valid Thru</p>
-              <p className="font-bold text-sm">{validThru}</p>
+              <p className="text-[10px] uppercase text-zinc-400 font-bold">Valid Thru</p>
+              <p className="font-bold text-sm text-white">{validThru}</p>
             </div>
           </div>
         </motion.div>
@@ -111,14 +111,14 @@ const MembershipCard = ({ user }) => {
         type="button"
         disabled={checkingIn || !isActive}
         onClick={handleSelfCheckIn}
-        className="w-full py-2.5 px-4 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-xs font-bold text-white flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
+        className="w-full py-2.5 px-4 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-[#D5F34B]/40 text-xs font-bold text-white flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
       >
         {checkingIn ? (
-          <Loader2 size={14} className="animate-spin" />
+          <Loader2 size={14} className="animate-spin text-[#D5F34B]" />
         ) : checkedInMsg === 'Checked in!' ? (
-          <CheckCircle size={14} className="text-green-500" />
+          <CheckCircle size={14} className="text-[#D5F34B]" />
         ) : (
-          <LogIn size={14} className="text-red-500" />
+          <LogIn size={14} className="text-[#D5F34B]" />
         )}
         {checkedInMsg || 'Check In at Gym Floor'}
       </button>

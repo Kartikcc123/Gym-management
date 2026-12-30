@@ -87,7 +87,7 @@ const BlogView = () => {
               Fitness <span className="text-red-600">Blog</span>
             </h2>
             <p className="text-zinc-500 text-sm">
-              Insights and tips from IronForge elite trainers
+              Insights and tips from IRONPULSE elite trainers
             </p>
           </div>
 

@@ -21,7 +21,7 @@ const FAQ_DATA = [
   },
   {
     question: 'How do I mark my daily attendance?',
-    answer: 'Tap the red Scan button in the mobile bottom bar and scan the QR code displayed at the reception counter.',
+    answer: 'Tap the neon lime Scan button in the mobile bottom bar and scan the QR code displayed at the reception counter.',
     category: 'general',
   },
   {
@@ -31,7 +31,7 @@ const FAQ_DATA = [
   },
   {
     question: 'Where can I find my invoice history?',
-    answer: 'All your past payments are available in the "Billing & Plan" tab. You can download official IronForge Gym Final Bill PDFs there.',
+    answer: 'All your past payments are available in the "Billing & Plan" tab. You can download official IRONPULSE Gym Final Bill PDFs there.',
     category: 'billing',
   },
   {
@@ -67,8 +67,8 @@ const HelpView = () => {
           <p className="text-zinc-500 text-sm">We are here to help you 24/7.</p>
         </div>
         <div className="flex gap-2">
-          <span className="flex items-center gap-2 px-3 py-1 bg-green-500/10 border border-green-500/20 rounded-full text-green-500 text-xs font-bold uppercase tracking-wide">
-            <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
+          <span className="flex items-center gap-2 px-3 py-1 bg-[#D5F34B]/10 border border-[#D5F34B]/20 rounded-full text-[#D5F34B] text-xs font-bold uppercase tracking-wide">
+            <span className="w-2 h-2 rounded-full bg-[#D5F34B] animate-pulse" />
             Support Online
           </span>
         </div>
@@ -86,10 +86,10 @@ const HelpView = () => {
         <ActionCard
           icon={Mail}
           title="Email Support"
-          sub="support@ironforge.com"
-          color="text-red-500"
+          sub="support@IRONPULSE.com"
+          color="text-[#D5F34B]"
           onClick={() => {
-            window.location.href = 'mailto:support@ironforge.com';
+            window.location.href = 'mailto:support@IRONPULSE.com';
           }}
         />
         <ActionCard
@@ -108,7 +108,7 @@ const HelpView = () => {
         <div className="lg:col-span-2 space-y-6">
           <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6">
             <h3 className="text-lg font-bold text-white mb-6 flex items-center gap-2">
-              <HelpCircle className="text-red-600" size={20} /> Frequently Asked Questions
+              <HelpCircle className="text-[#D5F34B]" size={20} /> Frequently Asked Questions
             </h3>
 
             {/* Category Tabs (Includes ALL) */}
@@ -120,7 +120,7 @@ const HelpView = () => {
                   onClick={() => setActiveCategory(cat)}
                   className={`px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap ${
                     activeCategory === cat
-                      ? 'bg-white text-black'
+                      ? 'bg-[#D5F34B] text-black'
                       : 'bg-black border border-zinc-800 text-zinc-500 hover:border-zinc-600 hover:text-zinc-300'
                   }`}
                 >
@@ -196,7 +196,7 @@ const FAQItem = ({ question, answer, category, showCategoryBadge }) => {
         <ChevronDown
           size={16}
           className={`text-zinc-500 shrink-0 transition-transform duration-300 ${
-            isOpen ? 'rotate-180 text-red-600' : ''
+            isOpen ? 'rotate-180 text-[#D5F34B]' : ''
           }`}
         />
       </button>
@@ -235,11 +235,11 @@ const TicketForm = () => {
       <motion.div
         initial={{ opacity: 0, scale: 0.9 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="h-full bg-green-500/10 border border-green-500/20 rounded-2xl p-8 flex flex-col items-center justify-center text-center"
+        className="h-full bg-[#D5F34B]/10 border border-[#D5F34B]/20 rounded-2xl p-8 flex flex-col items-center justify-center text-center"
       >
-        <CheckCircle2 className="text-green-500 mb-4" size={48} />
+        <CheckCircle2 className="text-[#D5F34B] mb-4" size={48} />
         <h3 className="text-white font-bold text-xl">Ticket Sent!</h3>
-        <p className="text-green-400 text-sm mt-2">We will reply within 24 hours.</p>
+        <p className="text-[#D5F34B] text-sm mt-2">We will reply within 24 hours.</p>
       </motion.div>
     );
   }
@@ -247,12 +247,12 @@ const TicketForm = () => {
   return (
     <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 h-full">
       <h3 className="text-lg font-bold text-white mb-6 flex items-center gap-2">
-        <FileText className="text-blue-500" size={20} /> Submit Ticket
+        <FileText className="text-[#D5F34B]" size={20} /> Submit Ticket
       </h3>
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
           <label className="text-[10px] font-bold text-zinc-500 uppercase">Subject</label>
-          <select className="w-full bg-black border border-zinc-800 rounded-xl p-3 text-sm text-white mt-1 focus:border-blue-600 outline-none">
+          <select className="w-full bg-black border border-zinc-800 rounded-xl p-3 text-sm text-white mt-1 focus:border-[#D5F34B] outline-none">
             <option>Billing Issue</option>
             <option>Technical Support</option>
             <option>Feedback / Suggestion</option>
@@ -265,13 +265,13 @@ const TicketForm = () => {
             required
             rows="5"
             placeholder="Describe your issue..."
-            className="w-full bg-black border border-zinc-800 rounded-xl p-3 text-sm text-white mt-1 focus:border-blue-600 outline-none resize-none"
+            className="w-full bg-black border border-zinc-800 rounded-xl p-3 text-sm text-white mt-1 focus:border-[#D5F34B] outline-none resize-none"
           />
         </div>
         <button
           type="submit"
           disabled={status === 'sending'}
-          className="w-full bg-white text-black hover:bg-zinc-200 font-black uppercase tracking-widest py-3 rounded-xl transition-all disabled:opacity-50 flex items-center justify-center gap-2"
+          className="w-full bg-[#D5F34B] text-black hover:bg-[#C6E63B] font-black uppercase tracking-widest py-3 rounded-xl transition-all disabled:opacity-50 flex items-center justify-center gap-2"
         >
           {status === 'sending' ? (
             'Sending...'
@@ -288,7 +288,7 @@ const TicketForm = () => {
 
 const LiveChatWidget = ({ onClose }) => {
   const [messages, setMessages] = useState([
-    { id: 1, text: 'Hi there! Welcome to IronForge Support.', sender: 'bot' },
+    { id: 1, text: 'Hi there! Welcome to IRONPULSE Support.', sender: 'bot' },
     { id: 2, text: 'How can I help you today?', sender: 'bot' },
   ]);
   const [input, setInput] = useState('');
@@ -342,10 +342,10 @@ const LiveChatWidget = ({ onClose }) => {
         {/* Header */}
         <div className="bg-zinc-800 p-4 border-b border-zinc-700 flex justify-between items-center shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-2.5 h-2.5 rounded-full bg-green-500 animate-pulse" />
+            <div className="w-2.5 h-2.5 rounded-full bg-[#D5F34B] animate-pulse" />
             <div>
-              <span className="font-bold text-white text-sm block leading-tight">IronForge Support</span>
-              <span className="text-[10px] text-green-400">Online • Usually replies in &lt;2m</span>
+              <span className="font-bold text-white text-sm block leading-tight">IRONPULSE Support</span>
+              <span className="text-[10px] text-[#D5F34B]">Online • Usually replies in &lt;2m</span>
             </div>
           </div>
           <button
@@ -371,7 +371,7 @@ const LiveChatWidget = ({ onClose }) => {
               <div
                 className={`max-w-[82%] px-3.5 py-2.5 rounded-2xl text-sm leading-relaxed ${
                   msg.sender === 'user'
-                    ? 'bg-blue-600 text-white rounded-br-none'
+                    ? 'bg-[#D5F34B] text-black font-medium rounded-br-none'
                     : 'bg-zinc-800 text-zinc-200 rounded-bl-none'
                 }`}
               >
@@ -391,12 +391,12 @@ const LiveChatWidget = ({ onClose }) => {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Type a message..."
-            className="flex-1 min-w-0 bg-black border border-zinc-800 rounded-full px-4 py-2.5 text-sm text-white focus:outline-none focus:border-blue-600"
+            className="flex-1 min-w-0 bg-black border border-zinc-800 rounded-full px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#D5F34B]"
           />
           <button
             type="submit"
             aria-label="Send Message"
-            className="bg-blue-600 hover:bg-blue-700 text-white p-2.5 rounded-full transition-colors shrink-0"
+            className="bg-[#D5F34B] hover:bg-[#C6E63B] text-black p-2.5 rounded-full transition-colors shrink-0"
           >
             <Send size={18} />
           </button>

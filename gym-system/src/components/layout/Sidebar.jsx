@@ -40,7 +40,7 @@ const Sidebar = ({ activeTab, setActiveTab, onLogout, onOpenScanner, isMobileMen
       >
         <div className="p-8 pb-5 shrink-0">
           <h1 className="text-2xl font-black italic tracking-tighter text-white">
-            IRON<span className="text-red-600">FORGE</span>
+            IRON<span className="text-[#D5F34B]">PULSE</span>
           </h1>
           <p className="text-xs text-zinc-500 mt-1 uppercase tracking-widest">Member Portal</p>
         </div>
@@ -55,7 +55,7 @@ const Sidebar = ({ activeTab, setActiveTab, onLogout, onOpenScanner, isMobileMen
               onClick={() => setActiveTab(item.id)}
               className={`w-full flex items-center gap-4 px-4 py-3 rounded-xl transition-all duration-200 group ${
                 activeTab === item.id
-                  ? 'bg-red-600 text-white shadow-[0_0_15px_rgba(220,38,38,0.4)]'
+                  ? 'bg-[#D5F34B] text-black font-bold shadow-[0_0_15px_rgba(213,243,75,0.4)]'
                   : 'text-zinc-400 hover:bg-white/5 hover:text-white'
               }`}
             >
@@ -102,7 +102,7 @@ const Sidebar = ({ activeTab, setActiveTab, onLogout, onOpenScanner, isMobileMen
             type="button"
             onClick={() => setActiveTab(item.id)}
             className={`flex flex-col items-center justify-center gap-1 pt-2 transition-colors ${
-              activeTab === item.id ? 'text-red-500' : 'text-zinc-500'
+              activeTab === item.id ? 'text-[#D5F34B]' : 'text-zinc-500'
             }`}
           >
             <item.icon size={20} />
@@ -116,11 +116,11 @@ const Sidebar = ({ activeTab, setActiveTab, onLogout, onOpenScanner, isMobileMen
             type="button"
             onClick={onOpenScanner}
             aria-label="Scan Gym Counter QR"
-            className="w-14 h-14 rounded-full bg-red-600 hover:bg-red-700 active:scale-95 text-white flex items-center justify-center shadow-[0_0_24px_rgba(220,38,38,0.65)] border-4 border-black transition-transform"
+            className="w-14 h-14 rounded-full bg-[#D5F34B] hover:bg-[#C6E63B] active:scale-95 text-black flex items-center justify-center shadow-[0_0_24px_rgba(213,243,75,0.65)] border-4 border-black transition-transform"
           >
             <ScanLine size={24} />
           </button>
-          <span className="text-[10px] font-black uppercase tracking-wider text-red-400 mt-1">
+          <span className="text-[10px] font-black uppercase tracking-wider text-[#D5F34B] mt-1">
             Scan
           </span>
         </div>
@@ -131,7 +131,7 @@ const Sidebar = ({ activeTab, setActiveTab, onLogout, onOpenScanner, isMobileMen
             type="button"
             onClick={() => setActiveTab(item.id)}
             className={`flex flex-col items-center justify-center gap-1 pt-2 transition-colors ${
-              activeTab === item.id ? 'text-red-500' : 'text-zinc-500'
+              activeTab === item.id ? 'text-[#D5F34B]' : 'text-zinc-500'
             }`}
           >
             <item.icon size={20} />
