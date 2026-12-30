@@ -13,7 +13,7 @@ const seedAdmin = async () => {
     console.log('MongoDB Connected...');
 
     // Optional CLI args: node utils/seeder.js [email] [password] [name]
-    const email = (process.argv[2] || process.env.ADMIN_EMAIL || 'admin@ironforge.com').trim().toLowerCase();
+    const email = (process.argv[2] || process.env.ADMIN_EMAIL || 'admin@IRONPULSE.com').trim().toLowerCase();
     const password = process.argv[3] || process.env.ADMIN_PASSWORD || 'admin123';
     const name = process.argv[4] || 'Gym Admin';
 

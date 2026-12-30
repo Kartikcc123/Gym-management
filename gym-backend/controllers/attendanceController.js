@@ -4,8 +4,8 @@ const Member = require('../models/Member');
 const User = require('../models/User');
 const WorkoutLog = require('../models/WorkoutLog');
 
-const COUNTER_QR_PREFIX = 'IRONFORGE:COUNTER:';
-const DEFAULT_COUNTER_QR = process.env.GYM_COUNTER_QR_CODE || 'IRONFORGE:COUNTER:MAIN';
+const COUNTER_QR_PREFIX = 'IRONPULSE:COUNTER:';
+const DEFAULT_COUNTER_QR = process.env.GYM_COUNTER_QR_CODE || 'IRONPULSE:COUNTER:MAIN';
 
 const toDateKey = (date = new Date()) => {
   const d = new Date(date);
@@ -71,7 +71,7 @@ const scanCounterQr = async (req, res) => {
       normalized === expectedUpper ||
       normalized.startsWith(COUNTER_QR_PREFIX) ||
       normalized === 'MAIN-COUNTER' ||
-      normalized === 'IRONFORGE-COUNTER';
+      normalized === 'IRONPULSE-COUNTER';
 
     if (!isValidCounterQr) {
       return res.status(400).json({
@@ -126,7 +126,7 @@ const scanCounterQr = async (req, res) => {
     return res.status(201).json({
       success: true,
       alreadyCheckedIn: false,
-      message: 'Attendance marked successfully! Welcome to IronForge.',
+      message: 'Attendance marked successfully! Welcome to IRONPULSE.',
       attendance,
     });
   } catch (error) {
@@ -161,8 +161,8 @@ const checkIn = async (req, res) => {
         targetUser = await User.findById(targetMember.user).select('name email subscription membershipPlan');
       }
     } else if (rawCode) {
-      if (rawCode.startsWith('IRONFORGE:MEMBER:')) {
-        const userId = rawCode.replace('IRONFORGE:MEMBER:', '').trim();
+      if (rawCode.startsWith('IRONPULSE:MEMBER:')) {
+        const userId = rawCode.replace('IRONPULSE:MEMBER:', '').trim();
         targetUser = await User.findById(userId).select('name email subscription membershipPlan');
         if (targetUser) {
           targetMember = await ensureMemberForUser(targetUser);
